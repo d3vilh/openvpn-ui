@@ -46,21 +46,21 @@
 
       <div class="form-group">
         <label for="name">EASYRSA_REQ_COUNTRY</label>
-        <input type="text" class="form-control" id="EasyRSAReqCountry" name="EasyRSAReqCountry" placeholder="UA"
+        <input type="text" class="form-control" id="EasyRSAReqCountry" name="EasyRSAReqCountry" placeholder="IN"
           value="{{ .Settings.EasyRSAReqCountry }}">
-          <span id="helpBlock" class="text-muted">The two-letter DN Organisational field for country code (e.g. UA).</span>
+          <span id="helpBlock" class="text-muted">The two-letter DN Organisational field for country code (e.g. IN).</span>
       </div>
 
       <div class="form-group">
         <label for="name">EASYRSA_REQ_PROVINCE</label>
-        <input type="text" class="form-control" id="EasyRSAReqProvince" name="EasyRSAReqProvince" placeholder="KY"
+        <input type="text" class="form-control" id="EasyRSAReqProvince" name="EasyRSAReqProvince" placeholder="KA"
           value="{{ .Settings.EasyRSAReqProvince }}">
-        <span id="helpBlock" class="text-muted">The two-letter DN Organisational field for province code (e.g. KY for &quot;Kyiv region&quot;).</span>
+        <span id="helpBlock" class="text-muted">The two-letter DN Organisational field for province code (e.g. KA for Karnataka).</span>
       </div>
 
       <div class="form-group">
         <label for="name">EASYRSA_REQ_CITY</label>
-        <input type="text" class="form-control" id="EasyRSAReqCity" name="EasyRSAReqCity" placeholder="Kyiv"
+        <input type="text" class="form-control" id="EasyRSAReqCity" name="EasyRSAReqCity" placeholder="Bengaluru"
           value="{{ .Settings.EasyRSAReqCity }}">
         <span id="helpBlock" class="text-muted">The city of DN Organisation.</span>
 
@@ -68,21 +68,21 @@
 
       <div class="form-group">
         <label for="name">EASYRSA_REQ_ORG</label>
-        <input type="text" class="form-control" id="EasyRSAReqOrg" name="EasyRSAReqOrg" placeholder="SweetHome"
+        <input type="text" class="form-control" id="EasyRSAReqOrg" name="EasyRSAReqOrg" placeholder="Your Company"
           value="{{ .Settings.EasyRSAReqOrg }}">
         <span id="helpBlock" class="text-muted">The name of DN Organisation.</span>
       </div>
 
       <div class="form-group">
         <label for="name">EASYRSA_REQ_EMAIL</label>
-        <input type="text" class="form-control" id="EasyRSAReqEmail" name="EasyRSAReqEmail" data-email-check="single" placeholder="sweet@home.ua"
+        <input type="text" class="form-control" id="EasyRSAReqEmail" name="EasyRSAReqEmail" data-email-check="single" placeholder="vpn-admin@example.com"
           value="{{ .Settings.EasyRSAReqEmail }}">
         <span id="helpBlock" class="text-muted">The e-mail address of DN Organisation.</span>
       </div>
 
       <div class="form-group">
         <label for="name">EASYRSA_REQ_OU</label>
-        <input type="text" class="form-control" id="EasyRSAReqOu" name="EasyRSAReqOu" placeholder="GarageVPN"
+        <input type="text" class="form-control" id="EasyRSAReqOu" name="EasyRSAReqOu" placeholder="IT"
           value="{{ .Settings.EasyRSAReqOu }}">
         <span id="helpBlock" class="text-muted">The Organisational Unit of DN Organisation.</span>
       </div>

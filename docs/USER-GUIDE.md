@@ -192,12 +192,11 @@ services:
 Database columns for new settings are added automatically at start-up. For a production server:
 
 1. Back up `./db` and `./pki` (and take a disk snapshot if you can).
-2. Build the new image (`cd build && ./build.sh`, then `cd .. && git checkout build/Dockerfile*`) and tag it, for example
-   `docker tag local/openvpn-ui:latest local/openvpn-ui:1.2.1`.
-3. Change the UI image tag in `docker-compose.yml`, then `docker compose up -d --no-deps --force-recreate openvpn-ui`. The VPN server
+2. In the folder with `docker-compose.yml`, set the new `UI_VERSION` in `.env`.
+3. `docker compose pull openvpn-ui`, then `docker compose up -d --no-deps --force-recreate openvpn-ui`. The VPN server
    container is not touched and connected clients stay connected.
 4. Check the footer version, the certificate list and **Configuration → OpenVPN UI**.
-5. To roll back, restore the previous image tag in the compose file and recreate the UI container again.
+5. To roll back, put the previous version in `.env` and recreate the UI container again.
 
 Do not combine a UI upgrade with an OpenVPN server image upgrade; do them in separate steps.
 

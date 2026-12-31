@@ -3,6 +3,23 @@
 Changes in this fork relative to upstream [d3vilh/openvpn-ui](https://github.com/d3vilh/openvpn-ui).
 A task-oriented walkthrough with screenshots is in [docs/USER-GUIDE.md](docs/USER-GUIDE.md).
 
+## [1.3.4] - 2026-12-31
+
+### Changed
+- **Images are published** to GitHub Container Registry as `ghcr.io/dubey-omprakash/openvpn-ui:<version>`. The workflow
+  `.github/workflows/publish.yml` builds the image with `build/build.sh` when a version tag is pushed and refuses to publish if the tag does
+  not match `AppVersion` in `lib/version.go`. A fresh install no longer needs a local build (see the install steps in the
+  [openvpn-server](https://github.com/dubey-omprakash/openvpn-server) README).
+- **README rewritten** for this project: install, the values this UI needs, features, e-mail alerts, upgrading, known limitations, building from source.
+  The long upstream text, its Docker Hub links and links to other projects were removed. The user guide's upgrade chapter now uses the published images.
+- Neutral example values in the EasyRSA forms and in the defaults of a new database (India: `IN`, `KA`, `Bengaluru`, `Your Company`, `IT`,
+  `vpn-admin@example.com`) instead of sample values from another country. A database that already exists is not changed.
+- The image label `version` now follows the release (it still said 0.9.5.6). The About page lists only the credits the licence requires.
+
+### Removed
+- `docs/docker-compose.yml` (the maintained compose files are in the server repository) and `docs/UPSTREAM-ISSUES.md`.
+  The one open item of that page, that revoking only the new entry of a renewed certificate does not block it, is now under *Known limitations* in the README.
+
 ## [1.3.3] - 2026-12-03
 
 ### Security
