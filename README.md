@@ -1,15 +1,22 @@
-# OpenVPN UI
+# OpenVPN UI – web interface for managing an OpenVPN server
 
-A web interface for administering an OpenVPN server: certificates (create, renew, revoke), 2FA, server settings, logs and e-mail alerts.
-Quick to deploy and easy to use for small OpenVPN environments.
+**OpenVPN UI** is a self-hosted web interface for administering an OpenVPN server running in Docker. Create, renew and revoke
+client certificates, download `.ovpn` profiles, turn on two-factor authentication (2FA, TOTP), e-mail profiles to users, and read
+the server logs from your browser. It is written in Go and runs as a container next to
+[`openvpn-server`](https://github.com/dubey-omprakash/openvpn-server). Quick to deploy and easy to use for small OpenVPN environments.
+
+[![latest release](https://img.shields.io/github/v/release/dubey-omprakash/openvpn-ui?label=release&style=flat-square)](https://github.com/dubey-omprakash/openvpn-ui/releases/latest)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-green?style=flat-square)](LICENSE)
+[![container image](https://img.shields.io/badge/image-ghcr.io-blue?style=flat-square&logo=docker&logoColor=white)](https://github.com/dubey-omprakash/openvpn-ui/pkgs/container/openvpn-ui)
+[![built with Go](https://img.shields.io/badge/built%20with-Go-00ADD8?style=flat-square&logo=go&logoColor=white)](go.mod)
 
 <img src="https://raw.githubusercontent.com/dubey-omprakash/openvpn-ui/main/docs/images/OpenVPN-UI-Home.png" alt="OpenVPN UI home screen"/>
 
-[![latest release](https://img.shields.io/github/v/release/dubey-omprakash/openvpn-ui?label=release&style=flat-square)](https://github.com/dubey-omprakash/openvpn-ui/releases/latest)
+**Quick links:** [Install](#install) · [Features](#features) · [User guide with screenshots](docs/USER-GUIDE.md) ·
+[Upgrading](#upgrading) · [Changelog](CHANGELOG.md) ·
+[Server image and install guide](https://github.com/dubey-omprakash/openvpn-server)
 
-Based on [d3vilh/openvpn-ui](https://github.com/d3vilh/openvpn-ui) (MIT licence). The server container it manages is in
-[`openvpn-server`](https://github.com/dubey-omprakash/openvpn-server). See [CHANGELOG.md](CHANGELOG.md) for all changes and the
-**[user guide with annotated screenshots](docs/USER-GUIDE.md)** for step-by-step use of every page.
+Based on [d3vilh/openvpn-ui](https://github.com/d3vilh/openvpn-ui) (MIT licence).
 
 > This is a personal hobby project, provided without any warranty. Test changes on a non-production machine first.
 
@@ -108,6 +115,28 @@ port `1025`, TLS off, no username; every message appears at `http://<host>:8025`
 - A new-certificate email contains the client's private key (inside the `.ovpn`) and, with 2FA, the TOTP secret (the QR code) in the same message. Send it only over TLS to a trusted mailbox, or switch the notification off and hand the profile over another way.
 - Choose a long, unique admin password (`OPENVPN_ADMIN_PASSWORD`; there is no default). Inside a compose file, a `$` in the password must be written as `$$`.
 
+
+## Frequently asked questions
+
+**How do I manage OpenVPN users and certificates from a web page?**
+Install this UI together with `openvpn-server` (see [Install](#install)), open `http://<server>:8080`, and use the *Certificates* page
+to create, renew, revoke and download client profiles.
+
+**Does it support two-factor authentication for OpenVPN?**
+Yes. Choose the 2FA mode under *Configuration → OpenVPN Server*; users scan a QR code with an authenticator app
+(Google Authenticator, Microsoft Authenticator, Aura and similar TOTP apps).
+
+**Can it e-mail the `.ovpn` profile to a user?**
+Yes, through your own SMTP server. See [Email (SMTP) alerts](#email-smtp-alerts). The SMTP password is stored encrypted.
+
+**Which OpenVPN version does it manage?**
+The server image published with it, `ghcr.io/dubey-omprakash/openvpn-server`, runs OpenVPN 2.7.
+
+**Do I need to build anything?**
+No. Both images are published on GitHub Container Registry; the install needs only `git`, Docker and Docker Compose.
+
+**Is it safe to expose on the internet?**
+No. Keep port `8080` reachable only from your admin network or over the VPN itself.
 
 ## Upgrading
 
