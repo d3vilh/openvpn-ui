@@ -252,7 +252,7 @@
             {{ if eq (printf "%d" $.SettingsC.FuncMode) "1" }}
             <div class="form-group has-success {{if field_error_exist .validation "TFAName" }}has-error{{end}}">
               <label class="control-label" for="tfaname" title="2FAName should not have spaces."><i class="fa fa-bell-o"></i>2FA Name</label>
-              <input type="text" class="form-control is-warning" pattern="^[^\s]+$" placeholder="alice@wonderland.ua" id="TFAName" name="TFAName">
+              <input type="text" class="form-control is-warning" pattern="^[^\s]+$" placeholder="alice@example.com" id="TFAName" name="TFAName">
               <span class="text-muted" title="Name should not have spaces.">Unique 2FA name of the certificate.<span>
             </div>
 
@@ -290,31 +290,31 @@
 
             <div class="form-group">
               <label for="name" title="Cert days to expire">Client Country Name</label>
-              <input type="text" class="form-control" placeholder="UA" pattern="^[A-Za-z]{2}$" id="EasyRSAReqCountry" name="EasyRSAReqCountry" value="{{ .EasyRSA.EasyRSAReqCountry }}">
-              <span class="text-muted">The two-letter DN Organisational field for Country Code (e.g. UA).</span>
+              <input type="text" class="form-control" placeholder="IN" pattern="^[A-Za-z]{2}$" id="EasyRSAReqCountry" name="EasyRSAReqCountry" value="{{ .EasyRSA.EasyRSAReqCountry }}">
+              <span class="text-muted">The two-letter DN Organisational field for Country Code (e.g. IN).</span>
             </div>
 
             <div class="form-group">
               <label for="name" title="EASYRSA_REQ_PROVINCE">Client State or Region Name</label>
-              <input type="text" class="form-control" placeholder="KY" pattern="^[A-Za-z]{2}$" id="EasyRSAReqProvince" name="EasyRSAReqProvince" value="{{ .EasyRSA.EasyRSAReqProvince }}">
-              <span class="text-muted">The two-letter DN Organisational field for province code (e.g. KY for "Kyiv region").</span>
+              <input type="text" class="form-control" placeholder="KA" pattern="^[A-Za-z]{2}$" id="EasyRSAReqProvince" name="EasyRSAReqProvince" value="{{ .EasyRSA.EasyRSAReqProvince }}">
+              <span class="text-muted">The two-letter DN Organisational field for province code (e.g. KA for Karnataka).</span>
             </div>
 
             <div class="form-group">
               <label for="name" title="EASYRSA_REQ_CITY">Client City Name</label>
-              <input type="text" class="form-control" placeholder="Kyiv" id="EasyRSAReqCity" name="EasyRSAReqCity" value="{{ .EasyRSA.EasyRSAReqCity }}">
+              <input type="text" class="form-control" placeholder="Bengaluru" id="EasyRSAReqCity" name="EasyRSAReqCity" value="{{ .EasyRSA.EasyRSAReqCity }}">
               <span class="text-muted">The city of DN Organisation.</span>
             </div>
 
             <div class="form-group">
               <label for="name" title="EASYRSA_REQ_ORG">Client Organisation</label>
-              <input type="text" class="form-control" placeholder="SweetHome" id="EasyRSAReqOrg" name="EasyRSAReqOrg" value="{{ .EasyRSA.EasyRSAReqOrg }}">
+              <input type="text" class="form-control" placeholder="Your Company" id="EasyRSAReqOrg" name="EasyRSAReqOrg" value="{{ .EasyRSA.EasyRSAReqOrg }}">
               <span class="text-muted">The Client name of DN Organisation.</span>
             </div>
 
             <div class="form-group">
               <label for="name" title="EASYRSA_REQ_OU">Client Organisation Unit Name</label>
-              <input type="text" class="form-control" placeholder="GarageVPN" id="EasyRSAReqOu" name="EasyRSAReqOu" value="{{ .EasyRSA.EasyRSAReqOu }}">
+              <input type="text" class="form-control" placeholder="IT" id="EasyRSAReqOu" name="EasyRSAReqOu" value="{{ .EasyRSA.EasyRSAReqOu }}">
               <span class="text-muted">The Client Organisational Unit of DN Organisation.</span>
             </div>
 

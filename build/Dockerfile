@@ -4,8 +4,10 @@
 # LINE 33 is WA for current version of easy-rsa, it will be removed in future!! 
 
 FROM DEFINE-YOUR-ARCH
-LABEL maintainer="dubey-omprakash (fork of d3vilh/openvpn-ui; original author Mr.Philipp <d3vilh@github.com>)"
-LABEL version="0.9.5.6"
+LABEL maintainer="dubey-omprakash"
+LABEL org.opencontainers.image.source="https://github.com/dubey-omprakash/openvpn-ui"
+LABEL org.opencontainers.image.description="OpenVPN UI: web administration interface for OpenVPN"
+LABEL version="1.3.4"
 WORKDIR /opt
 EXPOSE 8080/tcp
 

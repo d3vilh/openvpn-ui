@@ -1,0 +1,50 @@
+# Builds the UI image with build/build.sh and publishes it to GitHub Container Registry (ghcr.io).
+# Runs when a version tag such as v1.3.4 is pushed, or by hand from the Actions tab.
+name: publish-image
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish, for example 1.3.4 (must match AppVersion in lib/version.go)'
+        required: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Work out the version and check it against the source
+        id: v
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then V="${GITHUB_REF_NAME#v}"; else V="${{ github.event.inputs.version }}"; fi
+          S=$(grep -E 'const AppVersion' lib/version.go | cut -d'"' -f2)
+          echo "requested=$V source=$S"
+          [ "$V" = "$S" ] || { echo "Version $V does not match AppVersion $S in lib/version.go"; exit 1; }
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - name: Build the image (same script as a local build)
+        working-directory: build
+        run: ./build.sh
+
+      - name: Check that the image label matches the version
+        run: docker image inspect local/openvpn-ui:latest --format '{{index .Config.Labels "version"}}' | grep -x "${{ steps.v.outputs.version }}"
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish
+        run: |
+          IMG=ghcr.io/dubey-omprakash/openvpn-ui:${{ steps.v.outputs.version }}
+          docker tag local/openvpn-ui:latest "$IMG"
+          docker push "$IMG"
